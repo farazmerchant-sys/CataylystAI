@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CatalystAI | AI for Small & Medium Businesses</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1F44;
+    --electric: #00D9FF;
+    --cream: #FFF8F0;
+    --gold: #FFB84D;
+    --danger: #FF5C5C;
+    --green: #00C896;
+    --charcoal: #1A1A1A;
+    --soft-white: #FEFEFE;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--charcoal); background: var(--soft-white); line-height: 1.6; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%;
+    background: rgba(255,255,255,0.97); backdrop-filter: blur(10px);
+    z-index: 1000; padding: 1.4rem 5%;
+    border-bottom: 1px solid rgba(10,31,68,0.08);
+    animation: slideDown .6s ease;
+  }
+  @keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+  nav .inner { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--navy); }
+  .logo span { color: var(--electric); }
+  nav ul { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  nav a { text-decoration: none; color: var(--navy); font-weight: 500; transition: color .3s; }
+  nav a:hover { color: var(--electric); }
+  .nav-cta { background: var(--navy); color: white !important; padding: .7rem 1.6rem; border-radius: 50px; font-weight: 700 !important; transition: all .3s !important; }
+  .nav-cta:hover { background: var(--electric) !important; color: var(--navy) !important; transform: translateY(-2px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    background: linear-gradient(135deg, #0A1F44 0%, #0D2A5C 60%, #0A3A6E 100%);
+    padding: 9rem 5% 5rem; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,217,255,.18) 0%, transparent 70%);
+    top: -250px; right: -250px; animation: pulse 8s ease-in-out infinite;
+  }
+  .hero::after {
+    content: ''; position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,184,77,.12) 0%, transparent 70%);
+    bottom: -150px; left: -150px; animation: pulse 10s ease-in-out infinite reverse;
+  }
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity:.5; } 50% { transform: scale(1.2); opacity:.9; } }
+  .hero .inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: center; position: relative; z-index: 1; }
+
+  /* Urgency badge */
+  .urgency-badge {
+    display: inline-flex; align-items: center; gap: .6rem;
+    background: rgba(255,92,92,.15); border: 1px solid rgba(255,92,92,.4);
+    color: #FF8A8A; padding: .5rem 1.2rem; border-radius: 50px;
+    font-weight: 700; font-size: .85rem; margin-bottom: 1.5rem;
+    animation: fadeInUp .8s ease .1s both;
+  }
+  .urgency-dot { width: 8px; height: 8px; background: var(--danger); border-radius: 50%; animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:.2; } }
+
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 4.2rem; font-weight: 900; line-height: 1.1; color: white; margin-bottom: 1.5rem; animation: fadeInUp .8s ease .2s both; }
+  .hero h1 .highlight { color: var(--electric); }
+  .hero h1 .strike { text-decoration: line-through; opacity: .5; font-size: 3rem; }
+  @keyframes fadeInUp { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: translateY(0); } }
+  .hero p { font-size: 1.2rem; color: rgba(255,255,255,.8); margin-bottom: 2.5rem; line-height: 1.8; animation: fadeInUp .8s ease .4s both; }
+  .hero-btns { display: flex; gap: 1.2rem; flex-wrap: wrap; animation: fadeInUp .8s ease .6s both; }
+  .btn-primary { background: var(--electric); color: var(--navy); padding: 1.1rem 2.5rem; border-radius: 50px; font-weight: 700; text-decoration: none; font-size: 1.05rem; transition: all .3s; border: 2px solid var(--electric); }
+  .btn-primary:hover { background: transparent; color: var(--electric); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,217,255,.3); }
+  .btn-secondary { background: transparent; color: white; padding: 1.1rem 2.5rem; border-radius: 50px; font-weight: 700; text-decoration: none; font-size: 1.05rem; transition: all .3s; border: 2px solid rgba(255,255,255,.4); }
+  .btn-secondary:hover { border-color: white; background: rgba(255,255,255,.1); transform: translateY(-3px); }
+
+  /* Hero right — comparison cards */
+  .compare-wrap { display: flex; flex-direction: column; gap: 1.5rem; animation: fadeInUp .8s ease .8s both; }
+  .compare-card { padding: 1.8rem 2rem; border-radius: 20px; border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(10px); transition: transform .3s; }
+  .compare-card:hover { transform: translateX(6px); }
+  .compare-card.bad { background: rgba(255,92,92,.08); border-color: rgba(255,92,92,.3); }
+  .compare-card.good { background: rgba(0,200,150,.08); border-color: rgba(0,200,150,.3); }
+  .compare-label { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; margin-bottom: .75rem; }
+  .compare-card.bad .compare-label { color: var(--danger); }
+  .compare-card.good .compare-label { color: var(--green); }
+  .compare-card p { color: rgba(255,255,255,.85); font-size: 1rem; line-height: 1.6; }
+
+  /* FEAR BAR */
+  .fear-bar { background: #FF5C5C; padding: 1.2rem 5%; text-align: center; }
+  .fear-bar p { color: white; font-weight: 700; font-size: 1.05rem; }
+  .fear-bar p span { opacity: .85; font-weight: 400; }
+
+  /* SMB PAIN */
+  .pain { padding: 7rem 5%; background: white; }
+  .section-tag { color: var(--electric); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: .85rem; margin-bottom: 1rem; }
+  .section-h { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--navy); margin-bottom: 1.2rem; line-height: 1.2; }
+  .section-sub { font-size: 1.15rem; color: var(--navy); opacity: .7; max-width: 700px; }
+  .pain-grid { max-width: 1200px; margin: 4rem auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .pain-card { background: var(--cream); padding: 2.2rem; border-radius: 20px; border-left: 4px solid var(--danger); transition: all .3s; }
+  .pain-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,.1); }
+  .pain-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .pain-card h3 { font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: .75rem; }
+  .pain-card p { color: var(--navy); opacity: .75; line-height: 1.6; font-size: .95rem; }
+  .pain-arrow { text-align: center; margin-top: 3rem; font-size: 1.1rem; font-weight: 700; color: var(--navy); opacity: .6; }
+
+  /* SOLUTIONS */
+  .solutions { padding: 7rem 5%; background: linear-gradient(135deg, #F0F7FF 0%, #E8F4F8 100%); }
+  .solutions .inner { max-width: 1400px; margin: 0 auto; }
+  .sol-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 4rem; }
+  .sol-card { background: white; padding: 2.5rem; border-radius: 24px; box-shadow: 0 8px 30px rgba(0,0,0,.07); transition: all .4s; position: relative; overflow: hidden; }
+  .sol-card::after { content: ''; position: absolute; inset: 0; border-radius: 24px; border: 2px solid transparent; transition: border-color .4s; }
+  .sol-card:hover::after { border-color: var(--electric); }
+  .sol-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,217,255,.15); }
+  .sol-icon { width: 64px; height: 64px; border-radius: 16px; background: var(--navy); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 1.5rem; transition: all .3s; }
+  .sol-card:hover .sol-icon { background: var(--electric); transform: rotate(5deg) scale(1.1); }
+  .sol-card h3 { font-size: 1.4rem; font-weight: 700; color: var(--navy); margin-bottom: .75rem; }
+  .sol-card p { color: var(--navy); opacity: .75; margin-bottom: 1.2rem; line-height: 1.7; font-size: .95rem; }
+  .sol-card ul { list-style: none; }
+  .sol-card li { padding: .4rem 0; font-size: .92rem; color: var(--navy); opacity: .85; display: flex; gap: .6rem; align-items: flex-start; }
+  .sol-card li::before { content: '→'; color: var(--electric); font-weight: 900; flex-shrink: 0; }
+  .tag-pill { display: inline-block; margin-top: 1.2rem; background: #EEF9FC; color: var(--navy); padding: .4rem 1rem; border-radius: 50px; font-size: .82rem; font-weight: 700; }
+
+  /* SOCIAL PROOF */
+  .proof { padding: 7rem 5%; background: white; }
+  .proof .inner { max-width: 1200px; margin: 0 auto; }
+  .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 4rem; }
+  .proof-card { background: var(--cream); padding: 2.5rem; border-radius: 20px; position: relative; }
+  .quote-mark { font-size: 5rem; line-height: .6; color: var(--electric); opacity: .3; font-family: Georgia, serif; position: absolute; top: 1.5rem; right: 2rem; }
+  .proof-card p { font-size: 1.05rem; color: var(--navy); line-height: 1.8; margin-bottom: 1.5rem; font-style: italic; opacity: .85; }
+  .proof-author { display: flex; align-items: center; gap: 1rem; }
+  .proof-avatar { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; background: var(--navy); }
+  .proof-author-info strong { display: block; color: var(--navy); font-weight: 700; font-size: .95rem; }
+  .proof-author-info span { color: var(--navy); opacity: .6; font-size: .85rem; }
+  .proof-result { margin-top: 1.2rem; padding: .7rem 1.2rem; background: rgba(0,200,150,.1); border-radius: 8px; color: var(--green); font-weight: 700; font-size: .9rem; }
+
+  /* STATS BAND */
+  .stats-band { background: var(--navy); padding: 5rem 5%; }
+  .stats-band .inner { max-width: 1200px; margin: 0 auto; }
+  .stats-band h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: white; text-align: center; margin-bottom: 3rem; }
+  .stats-band h2 span { color: var(--gold); }
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .stat-item { text-align: center; padding: 2rem; background: rgba(255,255,255,.07); border-radius: 16px; border: 1px solid rgba(255,255,255,.1); transition: all .3s; }
+  .stat-item:hover { background: rgba(255,255,255,.12); transform: translateY(-4px); }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--electric); margin-bottom: .4rem; }
+  .stat-lbl { color: rgba(255,255,255,.75); font-size: .95rem; }
+  .stat-note { color: rgba(255,255,255,.45); font-size: .8rem; margin-top: .3rem; }
+
+  /* PRICING */
+  .pricing { padding: 7rem 5%; background: linear-gradient(135deg, var(--cream) 0%, #E8F4F8 100%); }
+  .pricing .inner { max-width: 1100px; margin: 0 auto; }
+  .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
+  .price-card { background: white; padding: 2.5rem; border-radius: 24px; border: 2px solid #E0E0E0; transition: all .4s; text-align: center; position: relative; }
+  .price-card.featured { border-color: var(--electric); transform: scale(1.04); box-shadow: 0 20px 60px rgba(0,217,255,.2); }
+  .price-card:hover { border-color: var(--electric); transform: translateY(-6px) scale(1.02); box-shadow: 0 20px 60px rgba(0,217,255,.15); }
+  .price-card.featured:hover { transform: scale(1.04) translateY(-6px); }
+  .popular-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--electric); color: var(--navy); padding: .3rem 1.2rem; border-radius: 50px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+  .price-tier { font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--electric); margin-bottom: .75rem; }
+  .price-card h3 { font-size: 1.5rem; font-weight: 700; color: var(--navy); margin-bottom: 1rem; }
+  .price-amount { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--navy); }
+  .price-period { font-size: .9rem; color: var(--navy); opacity: .5; margin-bottom: 1.5rem; }
+  .price-desc { font-size: .9rem; color: var(--navy); opacity: .65; margin-bottom: 1.5rem; line-height: 1.6; }
+  .price-features { list-style: none; text-align: left; margin-bottom: 2rem; }
+  .price-features li { padding: .5rem 0; font-size: .92rem; color: var(--navy); display: flex; gap: .75rem; align-items: flex-start; border-bottom: 1px solid #F0F0F0; }
+  .price-features li .ck { color: var(--green); font-weight: 900; flex-shrink: 0; }
+  .price-btn { display: block; padding: 1rem; border-radius: 50px; font-weight: 700; text-decoration: none; transition: all .3s; font-size: 1rem; }
+  .price-btn.outline { border: 2px solid var(--navy); color: var(--navy); }
+  .price-btn.outline:hover { background: var(--navy); color: white; }
+  .price-btn.filled { background: var(--navy); color: white; border: 2px solid var(--navy); }
+  .price-btn.filled:hover { background: var(--electric); color: var(--navy); border-color: var(--electric); }
+
+  /* PROCESS */
+  .process { padding: 7rem 5%; background: white; }
+  .process .inner { max-width: 1100px; margin: 0 auto; }
+  .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 4rem; position: relative; }
+  .process-steps::before { content: ''; position: absolute; top: 40px; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, var(--electric), var(--gold)); z-index: 0; }
+  .step { text-align: center; position: relative; z-index: 1; }
+  .step-num { width: 80px; height: 80px; border-radius: 50%; background: white; border: 3px solid var(--electric); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--navy); margin: 0 auto 1.5rem; transition: all .3s; }
+  .step:hover .step-num { background: var(--electric); color: white; transform: scale(1.1) rotate(5deg); }
+  .step h3 { font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-bottom: .75rem; }
+  .step p { font-size: .9rem; color: var(--navy); opacity: .7; line-height: 1.6; }
+
+  /* CTA */
+  .cta { padding: 8rem 5%; background: linear-gradient(135deg, var(--navy) 0%, #0D2A5C 100%); text-align: center; position: relative; overflow: hidden; }
+  .cta::before { content: ''; position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(0,217,255,.15) 0%, transparent 70%); top: -200px; left: 50%; transform: translateX(-50%); }
+  .cta .inner { max-width: 800px; margin: 0 auto; position: relative; z-index: 1; }
+  .cta h2 { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900; color: white; margin-bottom: 1.5rem; line-height: 1.2; }
+  .cta h2 span { color: var(--electric); }
+  .cta p { font-size: 1.2rem; color: rgba(255,255,255,.8); margin-bottom: 3rem; line-height: 1.8; }
+  .cta-form { display: flex; gap: 1rem; max-width: 600px; margin: 0 auto 1.5rem; }
+  .cta-form input { flex: 1; padding: 1.1rem 1.5rem; border: 2px solid rgba(255,255,255,.3); border-radius: 50px; background: rgba(255,255,255,.1); color: white; font-family: 'DM Sans', sans-serif; font-size: 1rem; outline: none; transition: all .3s; }
+  .cta-form input::placeholder { color: rgba(255,255,255,.5); }
+  .cta-form input:focus { border-color: var(--electric); background: rgba(255,255,255,.15); }
+  .cta-form button { background: var(--electric); color: var(--navy); padding: 1.1rem 2.2rem; border: none; border-radius: 50px; font-weight: 700; font-size: 1rem; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .3s; white-space: nowrap; }
+  .cta-form button:hover { background: var(--gold); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,217,255,.3); }
+  .cta-note { color: rgba(255,255,255,.5); font-size: .9rem; }
+  .cta-bullets { display: flex; justify-content: center; gap: 2rem; margin-top: 2.5rem; flex-wrap: wrap; }
+  .cta-bullets span { color: rgba(255,255,255,.75); font-size: .9rem; display: flex; align-items: center; gap: .5rem; }
+  .cta-bullets span::before { content: '✓'; color: var(--green); font-weight: 900; }
+
+  /* FOOTER */
+  footer { background: #060F22; padding: 4rem 5% 2rem; }
+  .footer-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 3rem; }
+  .footer-brand .logo { display: block; margin-bottom: 1rem; }
+  .footer-brand p { color: rgba(255,255,255,.6); line-height: 1.8; font-size: .95rem; }
+  .footer-links h4 { color: var(--gold); font-weight: 700; margin-bottom: 1.2rem; font-size: .95rem; }
+  .footer-links ul { list-style: none; }
+  .footer-links li { margin-bottom: .65rem; }
+  .footer-links a { color: rgba(255,255,255,.6); text-decoration: none; font-size: .9rem; transition: color .3s; }
+  .footer-links a:hover { color: var(--electric); }
+  .footer-bottom { max-width: 1400px; margin: 0 auto; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,.08); text-align: center; color: rgba(255,255,255,.35); font-size: .85rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .hero .inner { grid-template-columns: 1fr; gap: 3rem; }
+    .hero h1 { font-size: 3.2rem; }
+    .pain-grid, .sol-grid, .proof-grid, .price-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .process-steps::before { display: none; }
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    .price-card.featured { transform: none; }
+  }
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .hero h1 { font-size: 2.4rem; }
+    .section-h { font-size: 2.2rem; }
+    .pain-grid, .sol-grid, .proof-grid, .price-grid, .stats-row, .process-steps { grid-template-columns: 1fr; }
+    .cta h2 { font-size: 2.5rem; }
+    .cta-form { flex-direction: column; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-btns { flex-direction: column; }
+    .cta-bullets { flex-direction: column; align-items: center; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="inner">
+    <div class="logo">Catalyst<span>AI</span></div>
+    <ul>
+      <li><a href="#pain">Why AI</a></li>
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="nav-cta">Get Free Demo</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="inner">
+    <div class="hero-content">
+      <div class="urgency-badge"><span class="urgency-dot"></span> 57% of SMBs Already Using AI in 2024 — Are You?</div>
+      <h1>Your Competitors Are Using AI. <span class="highlight">You Can Too —<br>Without the Tech Headache.</span></h1>
+      <p>CatalystAI gives small and medium-sized businesses the same powerful AI tools that Fortune 500 companies use — built simple, priced fairly, and running in days, not months.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Book Your Free AI Audit</a>
+        <a href="#solutions" class="btn-secondary">See How It Works</a>
+      </div>
+    </div>
+    <div class="compare-wrap">
+      <div class="compare-card bad">
+        <div class="compare-label">⚠ Without AI — Today</div>
+        <p>Spending 3+ hours a day on emails, scheduling & follow-ups. Missing leads after hours. Struggling to compete with bigger players.</p>
+      </div>
+      <div class="compare-card good">
+        <div class="compare-label">✓ With CatalystAI — 30 Days From Now</div>
+        <p>AI handles the busywork 24/7. You wake up to qualified leads, booked appointments, and time back to actually grow your business.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEAR BAR -->
+<div class="fear-bar">
+  <p>⚡ The AI gap is widening fast. <span>Businesses that adopt AI now are 2.5× more likely to outpace their competitors in 3 years. — McKinsey 2024</span></p>
+</div>
+
+<!-- PAIN POINTS -->
+<section class="pain" id="pain">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-tag">Sound Familiar?</div>
+    <h2 class="section-h">The Hidden Costs of Running Your Business Without AI</h2>
+    <p class="section-sub">Every day without automation, you're leaving time, money, and customers on the table.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">🕐</div>
+        <h3>Hours Lost to Admin Work</h3>
+        <p>SMB owners spend an average of 23 hours per week on repetitive tasks — scheduling, follow-ups, data entry. That's time stolen from strategy and growth.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">📉</div>
+        <h3>Losing Leads After Hours</h3>
+        <p>78% of customers buy from the first business that responds. If you're not available at 9pm when they're searching, a competitor with AI is winning that sale.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🏢</div>
+        <h3>Competing With Bigger Budgets</h3>
+        <p>Large companies have entire AI teams and million-dollar tools. Without the right solution, you're fighting with one hand tied behind your back.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">😰</div>
+        <h3>"AI Is Too Complicated"</h3>
+        <p>You've tried to set up tools before and got lost. Most AI platforms are built for engineers, not business owners. You need something that just works.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">💸</div>
+        <h3>Marketing That Doesn't Scale</h3>
+        <p>Creating content, sending campaigns, and targeting the right customers takes a team. You're a small business — you can't afford to hire one for every channel.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">📊</div>
+        <h3>Flying Blind on Business Data</h3>
+        <p>You're making decisions based on gut feel, not data. Without AI-powered insights, you can't spot trends, predict churn, or know what's actually working.</p>
+      </div>
+    </div>
+    <div class="pain-arrow">↓ &nbsp; CatalystAI solves every single one of these &nbsp; ↓</div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="solutions" id="solutions">
+  <div class="inner">
+    <div style="text-align:center;max-width:800px;margin:0 auto;">
+      <div class="section-tag">AI Built for SMBs</div>
+      <h2 class="section-h">Everything You Need.<br>Nothing You Don't.</h2>
+      <p class="section-sub" style="margin:0 auto;">No enterprise contracts. No PhD required. Just plug-and-play AI that grows with your business.</p>
+    </div>
+    <div class="sol-grid">
+      <div class="sol-card">
+        <div class="sol-icon">💬</div>
+        <h3>24/7 AI Customer Assistant</h3>
+        <p>Your business never sleeps. An AI assistant answers questions, qualifies leads, and books appointments around the clock — on your website, SMS, and social.</p>
+        <ul>
+          <li>Instant response to every inquiry</li>
+          <li>Lead capture while you sleep</li>
+          <li>Works on web, SMS, Instagram & more</li>
+          <li>Hands off to you when needed</li>
+        </ul>
+        <span class="tag-pill">⏱ Live in 48 hours</span>
+      </div>
+      <div class="sol-card">
+        <div class="sol-icon">📅</div>
+        <h3>Smart Booking & Scheduling</h3>
+        <p>Let customers self-book, reschedule, and get reminders automatically. Reduce no-shows by up to 40% and free up hours every week.</p>
+        <ul>
+          <li>Self-service online booking</li>
+          <li>Automated SMS & email reminders</li>
+          <li>No-show reduction built in</li>
+          <li>Syncs with Google & Outlook</li>
+        </ul>
+        <span class="tag-pill">📅 Saves 10+ hrs/week</span>
+      </div>
+      <div class="sol-card">
+        <div class="sol-icon">✉️</div>
+        <h3>AI Email & Marketing</h3>
+        <p>Stop staring at a blank screen. AI writes your newsletters, follow-up sequences, and promotions — personalized to each customer segment, sent automatically.</p>
+        <ul>
+          <li>AI-written campaigns in minutes</li>
+          <li>Automated follow-up sequences</li>
+          <li>Personalized by customer behavior</li>
+          <li>Higher open rates, less effort</li>
+        </ul>
+        <span class="tag-pill">📈 Avg. 3× more opens</span>
+      </div>
+      <div class="sol-card">
+        <div class="sol-icon">🎯</div>
+        <h3>Customer Insights Engine</h3>
+        <p>Know which customers are about to leave, who's ready to buy more, and what's driving your best revenue — without hiring a data analyst.</p>
+        <ul>
+          <li>Churn prediction & alerts</li>
+          <li>Upsell opportunity identification</li>
+          <li>Plain-English business reports</li>
+          <li>Connects to your existing data</li>
+        </ul>
+        <span class="tag-pill">🔍 Know before it happens</span>
+      </div>
+      <div class="sol-card">
+        <div class="sol-icon">⚙️</div>
+        <h3>Business Process Automation</h3>
+        <p>From invoicing to inventory alerts to onboarding new clients — automate the workflows eating your team's time so everyone can focus on what matters.</p>
+        <ul>
+          <li>Invoice & payment automation</li>
+          <li>Client onboarding workflows</li>
+          <li>Connects 1,000+ apps (no code)</li>
+          <li>Custom triggers & actions</li>
+        </ul>
+        <span class="tag-pill">⚡ Cut admin time by 70%</span>
+      </div>
+      <div class="sol-card">
+        <div class="sol-icon">🌐</div>
+        <h3>AI Social Media Manager</h3>
+        <p>Consistent posting builds businesses. AI generates and schedules posts for Facebook, Instagram, LinkedIn, and Google — tailored to your brand voice.</p>
+        <ul>
+          <li>AI content creation for all channels</li>
+          <li>Automated scheduling & posting</li>
+          <li>Branded to your voice & style</li>
+          <li>Engagement tracking & optimization</li>
+        </ul>
+        <span class="tag-pill">📱 Always-on presence</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="proof">
+  <div class="inner">
+    <div style="text-align:center;max-width:700px;margin:0 auto;">
+      <div class="section-tag">Real Businesses, Real Results</div>
+      <h2 class="section-h">SMBs Just Like Yours Are Already Winning</h2>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="quote-mark">"</div>
+        <p>I was skeptical AI was for small businesses like mine. Within two weeks, the chatbot was booking appointments at 11pm that I would have missed completely. It paid for itself in the first month.</p>
+        <div class="proof-author">
+          <div class="proof-avatar">🏡</div>
+          <div class="proof-author-info">
+            <strong>Sarah T.</strong>
+            <span>Owner, 8-person cleaning company · Chicago</span>
+          </div>
+        </div>
+        <div class="proof-result">↑ 34% more bookings in 60 days</div>
+      </div>
+      <div class="proof-card">
+        <div class="quote-mark">"</div>
+        <p>We were spending 15 hours a week on follow-up emails and scheduling. Now that's all automated. My team actually gets to focus on clients, and our revenue went up 28% in 3 months.</p>
+        <div class="proof-author">
+          <div class="proof-avatar">⚖️</div>
+          <div class="proof-author-info">
+            <strong>Marcus R.</strong>
+            <span>Managing Partner, boutique law firm · Austin</span>
+          </div>
+        </div>
+        <div class="proof-result">↑ 28% revenue increase in 90 days</div>
+      </div>
+      <div class="proof-card">
+        <div class="quote-mark">"</div>
+        <p>Honestly I thought AI was for big tech companies. CatalystAI set everything up for us, no tech skills needed. Now our Google reviews and social media basically run themselves.</p>
+        <div class="proof-author">
+          <div class="proof-avatar">🍕</div>
+          <div class="proof-author-info">
+            <strong>Elena V.</strong>
+            <span>Co-owner, 2-location restaurant group · Miami</span>
+          </div>
+        </div>
+        <div class="proof-result">↑ 4.8★ avg. rating, +200 new reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<section class="stats-band">
+  <div class="inner">
+    <h2>The AI Advantage Is <span>Real & Measurable</span></h2>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num">2.5×</div>
+        <div class="stat-lbl">More likely to outgrow competitors</div>
+        <div class="stat-note">McKinsey, 2024</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">57%</div>
+        <div class="stat-lbl">Of SMBs now using AI daily</div>
+        <div class="stat-note">U.S. Chamber of Commerce, 2024</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">23 hrs</div>
+        <div class="stat-lbl">Per week saved on avg. per business</div>
+        <div class="stat-note">Based on CatalystAI client data</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">91%</div>
+        <div class="stat-lbl">Of AI adopters report business growth</div>
+        <div class="stat-note">Forbes Small Business Survey, 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="inner">
+    <div style="text-align:center;max-width:700px;margin:0 auto;">
+      <div class="section-tag">Simple, Transparent Pricing</div>
+      <h2 class="section-h">Built for SMB Budgets</h2>
+      <p class="section-sub" style="margin:0 auto;">No hidden fees. No enterprise contracts. Cancel anytime. Start growing in 48 hours.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-tier">Starter</div>
+        <h3>Getting Started</h3>
+        <div class="price-amount">$299</div>
+        <div class="price-period">/month · billed monthly</div>
+        <div class="price-desc">Perfect for solo operators and micro businesses ready to dip their toes into AI.</div>
+        <ul class="price-features">
+          <li><span class="ck">✓</span> AI website chatbot (24/7)</li>
+          <li><span class="ck">✓</span> Automated appointment reminders</li>
+          <li><span class="ck">✓</span> 3 email campaign templates/mo</li>
+          <li><span class="ck">✓</span> Basic analytics dashboard</li>
+          <li><span class="ck">✓</span> Email support</li>
+        </ul>
+        <a href="#contact" class="price-btn outline">Start Free Trial</a>
+      </div>
+      <div class="price-card featured">
+        <div class="popular-badge">⚡ Most Popular</div>
+        <div class="price-tier">Growth</div>
+        <h3>Scale Your Business</h3>
+        <div class="price-amount">$699</div>
+        <div class="price-period">/month · billed monthly</div>
+        <div class="price-desc">For established SMBs ready to automate seriously and outpace the competition.</div>
+        <ul class="price-features">
+          <li><span class="ck">✓</span> Everything in Starter</li>
+          <li><span class="ck">✓</span> AI on SMS, Instagram & Facebook</li>
+          <li><span class="ck">✓</span> Full marketing automation</li>
+          <li><span class="ck">✓</span> Customer insights & churn alerts</li>
+          <li><span class="ck">✓</span> Social media AI scheduling</li>
+          <li><span class="ck">✓</span> 3 workflow automations</li>
+          <li><span class="ck">✓</span> Priority phone & chat support</li>
+        </ul>
+        <a href="#contact" class="price-btn filled">Start Free Trial</a>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Pro</div>
+        <h3>Full AI Transformation</h3>
+        <div class="price-amount">$1,299</div>
+        <div class="price-period">/month · billed monthly</div>
+        <div class="price-desc">For growing teams that want AI handling their entire customer journey end-to-end.</div>
+        <ul class="price-features">
+          <li><span class="ck">✓</span> Everything in Growth</li>
+          <li><span class="ck">✓</span> AI voice agent (phone calls)</li>
+          <li><span class="ck">✓</span> Unlimited workflow automations</li>
+          <li><span class="ck">✓</span> Custom AI trained on your business</li>
+          <li><span class="ck">✓</span> Dedicated success manager</li>
+          <li><span class="ck">✓</span> Quarterly strategy reviews</li>
+        </ul>
+        <a href="#contact" class="price-btn outline">Start Free Trial</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="inner">
+    <div style="text-align:center;max-width:700px;margin:0 auto;">
+      <div class="section-tag">Our Process</div>
+      <h2 class="section-h">Up & Running in 4 Simple Steps</h2>
+      <p class="section-sub" style="margin:0 auto;">We do the heavy lifting. You just show up for a 1-hour kickoff call and we handle everything else.</p>
+    </div>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Free AI Audit</h3>
+        <p>We analyze your business and pinpoint the top 3 automation opportunities with clear ROI estimates.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Custom Setup</h3>
+        <p>Our team configures every tool to your business — your brand, your voice, your workflow. No DIY required.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Go Live in 48 hrs</h3>
+        <p>Your AI systems go live. You get a walkthrough, and our team monitors everything for the first 30 days.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Grow & Optimize</h3>
+        <p>Monthly check-ins, performance reports, and ongoing improvements so your AI gets smarter over time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="inner">
+    <h2>Don't Get Left Behind.<br><span>Start Your Free AI Audit Today.</span></h2>
+    <p>Book a no-obligation 30-minute call. We'll show you exactly which AI tools will make the biggest difference for your business — and what it'll actually cost.</p>
+    <div class="cta-form">
+      <input type="email" id="ctaEmail" placeholder="Your business email address">
+      <button onclick="handleCTA()">Book Free Audit →</button>
+    </div>
+    <p class="cta-note">No credit card. No commitment. Just clarity on how AI can work for you.</p>
+    <div class="cta-bullets">
+      <span>Free 30-min strategy call</span>
+      <span>Custom ROI estimate for your business</span>
+      <span>No tech skills required</span>
+      <span>Setup in 48 hours</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Catalyst<span>AI</span></div>
+      <p>We help small and medium-sized businesses harness the power of AI — without the complexity, the enterprise price tag, or the learning curve.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Solutions</h4>
+      <ul>
+        <li><a href="#solutions">AI Customer Assistant</a></li>
+        <li><a href="#solutions">Smart Scheduling</a></li>
+        <li><a href="#solutions">Marketing Automation</a></li>
+        <li><a href="#solutions">Business Intelligence</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#">Case Studies</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">SMB AI Guide</a></li>
+        <li><a href="#">ROI Calculator</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Help Center</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 CatalystAI. Built for small business. Powered by big AI. · Chicago, IL</p>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // Nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow = window.scrollY > 80 ? '0 4px 20px rgba(0,0,0,.1)' : 'none';
+  });
+
+  // CTA form
+  function handleCTA() {
+    const v = document.getElementById('ctaEmail').value;
+    if (!v || !v.includes('@')) {
+      alert('Please enter a valid email address.'); return;
+    }
+    document.getElementById('ctaEmail').value = '';
+    alert('🎉 You\'re booked! Check your inbox — we\'ll send a calendar link within the hour to schedule your free AI audit.');
+  }
+
+  // Animate stats on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.sol-card, .pain-card, .proof-card, .stat-item, .price-card').forEach(el => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; el.style.transition = 'opacity .5s ease, transform .5s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
